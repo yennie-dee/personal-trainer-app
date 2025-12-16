@@ -53,62 +53,6 @@ export function StrengthSection({ exercises, onComplete }: StrengthSectionProps)
     setIsResting(false);
   };
 
-  const skipToPrevious = () => {
-    if (isResting) {
-      setIsResting(false);
-      return;
-    }
-    
-    // Go to previous exercise (same set)
-    if (currentExerciseIndex > 0) {
-      setCurrentExerciseIndex(currentExerciseIndex - 1);
-      // Remove from completed sets if it was marked
-      const setKey = `${exercises[currentExerciseIndex - 1].id}-${currentSet}`;
-      const newCompleted = new Set(completedSets);
-      newCompleted.delete(setKey);
-      setCompletedSets(newCompleted);
-    } else if (currentSet > 1) {
-      // Go to last exercise of previous set
-      setCurrentExerciseIndex(exercises.length - 1);
-      setCurrentSet(currentSet - 1);
-      // Remove from completed sets
-      const setKey = `${exercises[exercises.length - 1].id}-${currentSet - 1}`;
-      const newCompleted = new Set(completedSets);
-      newCompleted.delete(setKey);
-      setCompletedSets(newCompleted);
-    }
-  };
-
-  const skipToNext = () => {
-    if (isResting) {
-      setIsResting(false);
-      return;
-    }
-
-    // Mark current set as complete
-    const setKey = `${currentExercise.id}-${currentSet}`;
-    setCompletedSets(new Set([...completedSets, setKey]));
-
-    // Move to next exercise (same set)
-    if (currentExerciseIndex < exercises.length - 1) {
-      setCurrentExerciseIndex(currentExerciseIndex + 1);
-      setIsResting(true);
-    } else {
-      // Move to next set, starting from first exercise
-      if (currentSet < currentExercise.sets) {
-        setCurrentExerciseIndex(0);
-        setCurrentSet(currentSet + 1);
-        setIsResting(true);
-      } else {
-        // Complete the workout
-        setIsComplete(true);
-        if (onComplete) {
-          setTimeout(() => onComplete(), 100);
-        }
-      }
-    }
-  };
-
   const skipToPreviousExercise = () => {
     if (currentExerciseIndex > 0) {
       setCurrentExerciseIndex(currentExerciseIndex - 1);
@@ -145,9 +89,6 @@ export function StrengthSection({ exercises, onComplete }: StrengthSectionProps)
       }
     }
   };
-
-  const canGoBack = currentExerciseIndex > 0 || currentSet > 1;
-  const canGoForward = currentExerciseIndex < exercises.length - 1 || currentSet < currentExercise.sets;
 
   const increaseReps = () => {
     setAdjustedReps(prev => ({

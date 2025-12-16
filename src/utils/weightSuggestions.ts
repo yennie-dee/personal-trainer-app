@@ -1,13 +1,5 @@
 import { StrengthExercise, Equipment } from '../types';
 
-// Available weights from user equipment
-const AVAILABLE_WEIGHTS = {
-  'adjustable-weights-40lb': 40,
-  'dumbbell-20lb': 20,
-  'kettlebell-25lb': 25,
-  'weighted-vest': 20, // Approximate weight of vest
-};
-
 // Weight suggestions based on exercise characteristics
 export interface WeightSuggestion {
   equipment: Equipment;

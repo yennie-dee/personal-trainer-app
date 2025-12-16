@@ -6,7 +6,6 @@ const TIMED_WORK_DURATION = 45; // seconds
 const TIMED_REST_DURATION = 15; // seconds
 const TIMED_CIRCUIT_EXERCISES_MIN = 8; // minimum exercises in circuit
 const TIMED_CIRCUIT_EXERCISES_MAX = 10; // maximum exercises in circuit
-const TIMED_CIRCUIT_ROUNDS = 3; // number of rounds (progressive - drops last exercise each round)
 const STRENGTH_EXERCISES_COUNT = 3; // number of strength exercises
 const TOTAL_WORKOUT_MINUTES = 60;
 
@@ -24,10 +23,6 @@ export const userEquipment: Equipment[] = [
   'bar',
   'bodyweight',
 ];
-
-function getRandomElement<T>(array: T[]): T {
-  return array[Math.floor(Math.random() * array.length)];
-}
 
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];

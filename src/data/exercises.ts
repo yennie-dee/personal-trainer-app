@@ -1,4 +1,4 @@
-import { Exercise, Equipment } from '../types';
+import { Exercise } from '../types';
 
 export const exercises: Exercise[] = [
   // Warm-up exercises

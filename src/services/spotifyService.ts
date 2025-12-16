@@ -116,24 +116,26 @@ class SpotifyService {
         volume: this.isMuted ? 0 : this.volume,
       });
 
-      this.player.addListener('ready', ({ device_id }: { device_id: string }) => {
-        console.log('Spotify player ready with device ID:', device_id);
-        this.deviceId = device_id;
-        this.isReady = true;
-      });
+      if (this.player) {
+        this.player.addListener('ready', ({ device_id }: { device_id: string }) => {
+          console.log('Spotify player ready with device ID:', device_id);
+          this.deviceId = device_id;
+          this.isReady = true;
+        });
 
-      this.player.addListener('not_ready', ({ device_id }: { device_id: string }) => {
-        console.log('Spotify player not ready:', device_id);
-        this.isReady = false;
-      });
+        this.player.addListener('not_ready', ({ device_id }: { device_id: string }) => {
+          console.log('Spotify player not ready:', device_id);
+          this.isReady = false;
+        });
 
-      this.player.addListener('player_state_changed', (state: any) => {
-        if (state) {
-          this.isPlaying = !state.paused;
-        }
-      });
+        this.player.addListener('player_state_changed', (state: any) => {
+          if (state) {
+            this.isPlaying = !state.paused;
+          }
+        });
 
-      this.player.connect();
+        this.player.connect();
+      }
     } catch (error) {
       console.error('Error creating Spotify player:', error);
       this.isReady = false;
