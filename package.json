@@ -8,8 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "deploy:cloudflare": "npm run build && wrangler pages deploy dist --project-name=personal-trainer-app",
-    "deploy:cloudflare:preview": "npm run build && wrangler pages deploy dist --project-name=personal-trainer-app"
+    "deploy:cloudflare": "node scripts/release-sync.mjs && wrangler pages deploy dist --project-name=personal-trainer-app",
+    "deploy:cloudflare:preview": "node scripts/release-sync.mjs preview && wrangler pages deploy dist --project-name=personal-trainer-app --branch=preview"
   },
   "dependencies": {
     "lucide-react": "^0.294.0",

@@ -22,34 +22,9 @@ This app is configured to deploy to **Cloudflare Pages** using Wrangler.
 3. **Your app will be live at:**
    - `https://personal-trainer-app.pages.dev` (or your custom domain)
 
-## Automatic Deployment via GitHub
+## GitHub backup
 
-For automatic deployments on every push:
-
-1. **Push your code to GitHub:**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-   git push -u origin main
-   ```
-
-2. **Connect to Cloudflare Pages:**
-   - Go to [Cloudflare Dashboard](https://dash.cloudflare.com)
-   - Navigate to **Pages** → **Create a project**
-   - Click **Connect to Git**
-   - Select your GitHub repository
-   - Configure build settings:
-     - **Build command:** `npm run build`
-     - **Build output directory:** `dist`
-     - **Root directory:** `/` (leave as default)
-   - Click **Save and Deploy**
-
-3. **Future deployments:**
-   - Every push to `main` will automatically trigger a new deployment
-   - Preview deployments are created for pull requests
+Use the private yennie-dee/personal-trainer-app origin. Review and commit source changes before deploying. Both commands build, push the current branch and confirm the tested commit on GitHub. Production requires main. Preview uses the Cloudflare preview branch named preview. Keep credentials out of Git.
 
 ## Manual Deployment
 
